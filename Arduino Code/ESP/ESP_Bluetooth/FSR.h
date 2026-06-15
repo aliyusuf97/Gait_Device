@@ -1,3 +1,5 @@
+#include "Cadence.h"
+
 //Analog Input
 #define FSR_1 36
 
@@ -17,6 +19,8 @@ void print_contact_details() {
   Serial.println(step_counter);
   Serial.print("contact force: ");
   Serial.println(contact_force);
+  Serial.print("cadence (steps/min): ");
+  Serial.println(cadence);
   Serial.println("------------------");
 }
 
@@ -78,9 +82,11 @@ void force_sensor_logic() {
       //When the FSR reading is larger than 1000 a step has been detected
       if (fsr_reading > 2000 ) {
         //For contact time measurement 
-        initial_time = millis(); 
+        initial_time = millis();
         step_state = stepping;
         step_counter++;
+        //A new foot strike was detected, update the steps-per-minute estimate
+        update_cadence(initial_time);
       }
       break;
       

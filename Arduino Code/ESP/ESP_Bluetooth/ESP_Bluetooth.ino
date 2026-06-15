@@ -15,10 +15,11 @@ void setup() {
 }
 
 void loop() {
-  force_sensor_logic();  
+  force_sensor_logic();
   read_imu();
+  decay_cadence(millis());
 //  print_sensor_values();
-  send_data(yaw_angle, pitch_angle, roll_angle, step_counter, contact_time, contact_force);
+  send_data(yaw_angle, pitch_angle, roll_angle, step_counter, contact_time, contact_force, cadence);
   delay(10);
   if(millis() - elapsed_time > 1000) {
      toggle_led();
